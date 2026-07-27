@@ -1,0 +1,50 @@
+services:
+  # ---------------------------------------------------------
+  # Banco de dados PostgreSQL
+  # ---------------------------------------------------------
+  banco:
+    image: postgres:16-alpine
+    container_name: cf-postgres
+    environment:
+      POSTGRES_DB: controle_financeiro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d controle_financeiro"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rede-financas
+
+  # ---------------------------------------------------------
+  # Aplicação Spring Boot
+  # ---------------------------------------------------------
+  aplicacao:
+    build: .
+    container_name: cf-aplicacao
+    depends_on:
+      banco:
+        condition: service_healthy
+    environment:
+      BANCO_URL: jdbc:postgresql://banco:5432/controle_financeiro
+      BANCO_USUARIO: postgres
+      BANCO_SENHA: postgres
+      JWT_SEGREDO: segredo-de-producao-troque-por-um-valor-forte-com-32-chars
+      JWT_VALIDADE_MS: 86400000
+      PORTA: 8080
+    ports:
+      - "8080:8080"
+    networks:
+      - rede-financas
+
+volumes:
+  dados_postgres:
+
+networks:
+  rede-financas:
+    driver: bridge

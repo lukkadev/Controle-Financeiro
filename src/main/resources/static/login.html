@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar · Controle Financeiro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilo.css" rel="stylesheet">
+</head>
+<body class="tela-autenticacao">
+    <div class="cartao-autenticacao">
+        <div class="marca-autenticacao">
+            <span class="marca-icone"><i class="bi bi-wallet2"></i></span>
+            <h1>Controle Financeiro</h1>
+            <p>Gerencie receitas, despesas e metas em um só lugar.</p>
+        </div>
+
+        <ul class="nav nav-pills abas-autenticacao mb-4" role="tablist">
+            <li class="nav-item flex-fill">
+                <button class="nav-link active w-100" id="aba-login" data-bs-toggle="pill"
+                        data-bs-target="#painel-login" type="button">Entrar</button>
+            </li>
+            <li class="nav-item flex-fill">
+                <button class="nav-link w-100" id="aba-registro" data-bs-toggle="pill"
+                        data-bs-target="#painel-registro" type="button">Criar conta</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="painel-login">
+                <form id="formulario-login">
+                    <div class="mb-3">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="login-email"
+                               placeholder="voce@email.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="login-senha"
+                               placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primario w-100">Entrar</button>
+                </form>
+                <p class="dica-demo">Conta demo: <strong>demo@financas.com</strong> / <strong>senha123</strong></p>
+            </div>
+
+            <div class="tab-pane fade" id="painel-registro">
+                <form id="formulario-registro">
+                    <div class="mb-3">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="registro-nome"
+                               placeholder="Seu nome" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="registro-email"
+                               placeholder="voce@email.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="registro-senha"
+                               placeholder="Mínimo 6 caracteres" required>
+                    </div>
+                    <button type="submit" class="btn btn-primario w-100">Criar conta</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="alerta-autenticacao" class="alerta-autenticacao"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

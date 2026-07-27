@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/estilo.css" rel="stylesheet">
+</head>
+<body>
+<div class="layout">
+    <aside class="barra-lateral" id="barraLateral">
+        <div class="marca-lateral">
+            <span class="marca-icone"><i class="bi bi-wallet2"></i></span>
+            <span class="marca-texto">Finanças</span>
+        </div>
+        <nav class="menu-lateral">
+            <a href="#" class="item-menu ativo" data-secao="dashboard"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+            <a href="#" class="item-menu" data-secao="receitas"><i class="bi bi-arrow-down-circle"></i> Receitas</a>
+            <a href="#" class="item-menu" data-secao="despesas"><i class="bi bi-arrow-up-circle"></i> Despesas</a>
+            <a href="#" class="item-menu" data-secao="categorias"><i class="bi bi-tags"></i> Categorias</a>
+            <a href="#" class="item-menu" data-secao="metas"><i class="bi bi-trophy"></i> Metas</a>
+            <a href="#" class="item-menu" data-secao="relatorio"><i class="bi bi-file-earmark-bar-graph"></i> Relatório</a>
+        </nav>
+        <button class="btn-sair" id="botaoSair"><i class="bi bi-box-arrow-left"></i> Sair</button>
+    </aside>
+
+    <main class="conteudo">
+        <header class="topo">
+            <button class="btn-menu-mobile" id="botaoMenu"><i class="bi bi-list"></i></button>
+            <div>
+                <h2 class="titulo-secao" id="tituloSecao">Dashboard</h2>
+                <p class="subtitulo-secao" id="subtituloSecao">Visão geral das suas finanças</p>
+            </div>
+            <div class="usuario-topo">
+                <span class="avatar-usuario" id="avatarUsuario">U</span>
+                <span class="nome-usuario" id="nomeUsuario">Usuário</span>
+            </div>
+        </header>
+
+        <section class="secao ativa" id="secao-dashboard">
+            <div class="grade-cartoes">
+                <div class="cartao-indicador cartao-saldo">
+                    <div class="indicador-topo">
+                        <span class="indicador-rotulo">Saldo atual</span>
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <span class="indicador-valor" id="indicadorSaldo">R$ 0,00</span>
+                </div>
+                <div class="cartao-indicador cartao-receita">
+                    <div class="indicador-topo">
+                        <span class="indicador-rotulo">Receitas (total)</span>
+                        <i class="bi bi-arrow-down-circle"></i>
+                    </div>
+                    <span class="indicador-valor" id="indicadorReceitas">R$ 0,00</span>
+                    <span class="indicador-secundario" id="indicadorReceitasMes">Mês: R$ 0,00</span>
+                </div>
+                <div class="cartao-indicador cartao-despesa">
+                    <div class="indicador-topo">
+                        <span class="indicador-rotulo">Despesas (total)</span>
+                        <i class="bi bi-arrow-up-circle"></i>
+                    </div>
+                    <span class="indicador-valor" id="indicadorDespesas">R$ 0,00</span>
+                    <span class="indicador-secundario" id="indicadorDespesasMes">Mês: R$ 0,00</span>
+                </div>
+                <div class="cartao-indicador cartao-lucro">
+                    <div class="indicador-topo">
+                        <span class="indicador-rotulo">Lucro do mês</span>
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <span class="indicador-valor" id="indicadorLucro">R$ 0,00</span>
+                    <span class="indicador-secundario" id="indicadorMovimentacoes">0 movimentações</span>
+                </div>
+            </div>
+
+            <div class="grade-graficos">
+                <div class="painel">
+                    <h3 class="painel-titulo">Receitas x Despesas (6 meses)</h3>
+                    <canvas id="graficoBarras"></canvas>
+                </div>
+                <div class="painel">
+                    <h3 class="painel-titulo">Despesas por categoria (mês)</h3>
+                    <canvas id="graficoPizza"></canvas>
+                </div>
+                <div class="painel painel-largo">
+                    <h3 class="painel-titulo">Evolução do saldo acumulado</h3>
+                    <canvas id="graficoLinha"></canvas>
+                </div>
+            </div>
+
+            <div class="grade-inferior">
+                <div class="painel">
+                    <h3 class="painel-titulo">Últimas movimentações</h3>
+                    <div class="lista-movimentacoes" id="listaUltimas"></div>
+                </div>
+                <div class="painel">
+                    <h3 class="painel-titulo">Progresso das metas</h3>
+                    <div id="listaMetasResumo"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao" id="secao-receitas">
+            <div class="acoes-secao">
+                <button class="btn btn-primario" onclick="abrirModalMovimentacao('receita')">
+                    <i class="bi bi-plus-lg"></i> Nova receita
+                </button>
+            </div>
+            <div class="painel">
+                <div class="tabela-responsiva">
+                    <table class="tabela">
+                        <thead>
+                        <tr><th>Descrição</th><th>Categoria</th><th>Data</th><th class="txt-direita">Valor</th><th></th></tr>
+                        </thead>
+                        <tbody id="tabelaReceitas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao" id="secao-despesas">
+            <div class="acoes-secao">
+                <button class="btn btn-primario" onclick="abrirModalMovimentacao('despesa')">
+                    <i class="bi bi-plus-lg"></i> Nova despesa
+                </button>
+            </div>
+            <div class="painel">
+                <div class="tabela-responsiva">
+                    <table class="tabela">
+                        <thead>
+                        <tr><th>Descrição</th><th>Categoria</th><th>Data</th><th class="txt-direita">Valor</th><th></th></tr>
+                        </thead>
+                        <tbody id="tabelaDespesas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao" id="secao-categorias">
+            <div class="acoes-secao">
+                <button class="btn btn-primario" onclick="abrirModalCategoria()">
+                    <i class="bi bi-plus-lg"></i> Nova categoria
+                </button>
+            </div>
+            <div class="painel">
+                <div class="tabela-responsiva">
+                    <table class="tabela">
+                        <thead>
+                        <tr><th>Cor</th><th>Nome</th><th>Tipo</th><th></th></tr>
+                        </thead>
+                        <tbody id="tabelaCategorias"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao" id="secao-metas">
+            <div class="acoes-secao">
+                <button class="btn btn-primario" onclick="abrirModalMeta()">
+                    <i class="bi bi-plus-lg"></i> Nova meta
+                </button>
+            </div>
+            <div class="grade-metas" id="gradeMetas"></div>
+        </section>
+
+        <section class="secao" id="secao-relatorio">
+            <div class="acoes-secao filtro-relatorio">
+                <div>
+                    <label class="form-label">Mês</label>
+                    <select class="form-select" id="relatorioMes"></select>
+                </div>
+                <div>
+                    <label class="form-label">Ano</label>
+                    <select class="form-select" id="relatorioAno"></select>
+                </div>
+                <button class="btn btn-primario" id="botaoGerarRelatorio">
+                    <i class="bi bi-search"></i> Gerar
+                </button>
+            </div>
+            <div id="conteudoRelatorio"></div>
+        </section>
+    </main>
+</div>
+
+<div class="modal fade" id="modalMovimentacao" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalMovimentacao">Nova movimentação</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formularioMovimentacao">
+                <div class="modal-body">
+                    <input type="hidden" id="movimentacaoId">
+                    <input type="hidden" id="movimentacaoTipo">
+                    <div class="mb-3">
+                        <label class="form-label">Descrição</label>
+                        <input type="text" class="form-control" id="movimentacaoDescricao" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Valor (R$)</label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="movimentacaoValor" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Data</label>
+                        <input type="date" class="form-control" id="movimentacaoData" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Categoria</label>
+                        <select class="form-select" id="movimentacaoCategoria" required></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primario">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalCategoria" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalCategoria">Nova categoria</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formularioCategoria">
+                <div class="modal-body">
+                    <input type="hidden" id="categoriaId">
+                    <div class="mb-3">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="categoriaNome" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipo</label>
+                        <select class="form-select" id="categoriaTipo" required>
+                            <option value="RECEITA">Receita</option>
+                            <option value="DESPESA">Despesa</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cor</label>
+                        <input type="color" class="form-control form-control-color" id="categoriaCor" value="#4E79A7">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primario">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalMeta" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModalMeta">Nova meta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formularioMeta">
+                <div class="modal-body">
+                    <input type="hidden" id="metaId">
+                    <div class="mb-3">
+                        <label class="form-label">Descrição</label>
+                        <input type="text" class="form-control" id="metaDescricao" required>
+                    </div>
+                    <div class="row">
+                        <div class="col mb-3">
+                            <label class="form-label">Valor da meta (R$)</label>
+                            <input type="number" step="0.01" min="0.01" class="form-control" id="metaValorMeta" required>
+                        </div>
+                        <div class="col mb-3">
+                            <label class="form-label">Valor atual (R$)</label>
+                            <input type="number" step="0.01" min="0" class="form-control" id="metaValorAtual" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col mb-3">
+                            <label class="form-label">Data inicial</label>
+                            <input type="date" class="form-control" id="metaDataInicial" required>
+                        </div>
+                        <div class="col mb-3">
+                            <label class="form-label">Data final</label>
+                            <input type="date" class="form-control" id="metaDataFinal" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primario">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="notificacao" class="notificacao"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

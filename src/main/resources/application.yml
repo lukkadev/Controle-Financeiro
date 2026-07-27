@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: controle-financeiro
+
+  datasource:
+    url: ${BANCO_URL:jdbc:postgresql://localhost:5432/controle_financeiro}
+    username: ${BANCO_USUARIO:postgres}
+    password: ${BANCO_SENHA:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: America/Sao_Paulo
+    open-in-view: false
+    show-sql: false
+
+  sql:
+    init:
+      mode: never
+
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: America/Sao_Paulo
+
+server:
+  port: ${PORTA:8080}
+  error:
+    include-message: always
+
+# Configurações da aplicação (JWT)
+aplicacao:
+  jwt:
+    # Em produção, defina esta variável de ambiente com um segredo forte (>= 32 caracteres).
+    segredo: ${JWT_SEGREDO:troque-este-segredo-por-um-valor-forte-de-no-minimo-32-chars}
+    # Validade do token em milissegundos (padrão: 24 horas).
+    validade-ms: ${JWT_VALIDADE_MS:86400000}
+
+# Swagger / OpenAPI
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    com.financas.controle: DEBUG
+    org.hibernate.SQL: WARN
